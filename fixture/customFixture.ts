@@ -1,6 +1,4 @@
-import {test} from "@playwright/test";
-
-type fixture = {
-    appURL : string,
-    username : 
-}
+export type CustomFixture = {
+    appURL: string;
+    username: string;
+};

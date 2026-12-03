@@ -1,4 +1,4 @@
-import {Page, Locator} from "playwright";
+import {Page, Locator} from "playwright"
 import {test,expect} from "@playwright/test"
 import * as allure from "allure-js-commons"
 import { screenshotUtil } from "../utility/screenshotUtil";
