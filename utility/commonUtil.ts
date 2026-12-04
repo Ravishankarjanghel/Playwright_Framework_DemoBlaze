@@ -8,11 +8,17 @@ export class commonUtils{
     }
 
     getUserName(){
+        return faker.internet.username();
+    }
+
+    getFullName(){
         return faker.person.fullName();
     }
+
     getPassword(){
         return faker.internet.password();
     }
+
     getRandomNumber(){
         return faker.number.int({
             min:1000,

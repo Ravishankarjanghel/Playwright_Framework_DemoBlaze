@@ -3,6 +3,7 @@ import dotenv from "dotenv"
 import { dashboardPage } from "../../pages/dashboardPage";
 import { assertionUtility } from "../../utility/assertionUtility";
 import { screenshotUtil } from "../../utility/screenshotUtil";
+import { commonUtils } from "../../utility/commonUtil";
 
 dotenv.config();
 
@@ -20,8 +21,9 @@ test("Login with Harcoded username and Password",async({page})=>{
     const dashboard = new dashboardPage(page);
     const assertions = new assertionUtility();
     const screenshot = new screenshotUtil(page);
-    const username = "PlaywrightDemoBipin6";
-    const password = "PlaywrightDemoBipin6";
+    const comUtils = new commonUtils();
+    const username = `${comUtils.getUserName()}${comUtils.getRandomNumber()}`;
+    const password = comUtils.getPassword();
     const message = await dashboard.signUpNewAccount(username,password);
     await assertions.verifySoftEqual(message, "Sign up successful.", "Verify the alert message");
     await dashboard.loginAccount(username,password)
