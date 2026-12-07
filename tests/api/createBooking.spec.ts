@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import {createBookingData} from "../../testData/createBookingData"
 
-test("Create Booking Test", async ({ request }) => {
+test("Create Booking Test",{tag:'@api @regression'}, async ({ request }) => {
     const createBooking = new createBookingData();
     const dataBody = await createBooking.getCreateBookingRequestBody();
     const response = await request.post("https://restful-booker.herokuapp.com/booking",

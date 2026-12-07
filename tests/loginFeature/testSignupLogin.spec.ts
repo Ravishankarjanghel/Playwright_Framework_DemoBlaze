@@ -17,7 +17,7 @@ test.afterEach(async({page})=>{
     await page.close();
 })
 
-test("Login with Harcoded username and Password",async({page})=>{
+test("Login with Harcoded username and Password",{tag:'@regression'},async({page})=>{
     const dashboard = new dashboardPage(page);
     const assertions = new assertionUtility();
     const screenshot = new screenshotUtil(page);
