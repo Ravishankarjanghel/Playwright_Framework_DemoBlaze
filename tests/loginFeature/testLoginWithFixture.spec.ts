@@ -16,7 +16,7 @@ signupTest.afterEach(async ({ myPage }) => {
     await myPage.close();
 });
 
-signupTest("Login with fixture", async ({ myPage }) => {
+signupTest("Login with fixture",{tag:'@all'}, async ({ myPage }) => {
     const dashboard = new dashboardPage(myPage);
     const assertions = new assertionUtility();
     const screenshot = new screenshotUtil(myPage);
@@ -39,7 +39,7 @@ signupTest("Login with fixture", async ({ myPage }) => {
     await screenshot.elementScreenshot(`Welcome_${username}`, dashboard.welcomeUsername);
 });
 
-accountTest("Superuser can log in through fixture", async ({ superUserPage }) => {
+accountTest("Superuser can log in through fixture",{tag:'@all'}, async ({ superUserPage }) => {
     const dashboard = new dashboardPage(superUserPage);
     const assertions = new assertionUtility();
     const envValue = new getEnvValueUtility();
@@ -54,7 +54,7 @@ accountTest("Superuser can log in through fixture", async ({ superUserPage }) =>
     await screenshot.elementScreenshot(`Welcome_${envValue.getEnvValue("SUPERUSER_USERNAME")}`,dashboard.welcomeUsername)
 });
 
-accountTest("Admin can log in through fixture", async ({ adminPage }) => {
+accountTest("Admin can log in through fixture",{tag:'@all'}, async ({ adminPage }) => {
     const dashboard = new dashboardPage(adminPage);
     const assertions = new assertionUtility();
     const envValue = new getEnvValueUtility();
