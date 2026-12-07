@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Playwright test automation framework for DemoBlaze",
   "scripts": {
-    "test": "playwright test",
+    "test:all": "playwright test --grep @all",
     "test:api": "playwright test --grep @api",
     "test:regression": "playwright test --grep @regression",
     "allure:generate": "allure generate allure-results --clean -o allure-report",

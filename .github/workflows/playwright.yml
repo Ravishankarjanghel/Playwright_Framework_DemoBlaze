@@ -13,10 +13,10 @@ on:
         description: "Select test suite"
         type: choice
         options:
-          - test
+          - test:all
           - test:api
           - test:regression
-        default: "test"
+        default: "test:all"
       browser:
         description: "Select browser"
         type: choice
@@ -55,7 +55,7 @@ jobs:
 
       - name: 🧪 Run Playwright Tests
         run: |
-          $suite = "${{ github.event.inputs.test_suite || 'test' }}"
+          $suite = "${{ github.event.inputs.test_suite || 'test:all' }}"
           $browser = "${{ github.event.inputs.browser || 'chromium' }}"
           $mode = "${{ github.event.inputs.mode || 'headless' }}"
           $tag = $suite -replace 'test:', ''
