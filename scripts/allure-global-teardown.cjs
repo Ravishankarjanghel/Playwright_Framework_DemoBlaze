@@ -30,7 +30,7 @@ async function globalTeardown() {
 
   // Generate report from the existing results folder
   execSync(
-    `npx allure generate "${resultsDir}" -o "${reportDir}"`,
+    `npx allure generate "${resultsDir}" --single-file -o "${reportDir}" --clean`,
     { stdio: 'inherit' }
   );
 

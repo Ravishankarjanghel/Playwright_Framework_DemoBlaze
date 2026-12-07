@@ -8,9 +8,9 @@ export default defineConfig({
   
   forbidOnly: !!process.env.CI,
   
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 2 : 1,
   
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 1 : 4,
 
   reporter: [
     ['allure-playwright',{
