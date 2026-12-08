@@ -72,3 +72,7 @@ jobs:
           name: allure-results
           path: allure-results/
           retention-days: 30
+
+      - name: Generate Allure report
+        if: always()
+        run: npx allure generate allure-results --single-file -o allure-report --clean
